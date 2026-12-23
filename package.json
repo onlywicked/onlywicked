@@ -20,5 +20,8 @@
   },
   "engines": {
     "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0"
   }
 }

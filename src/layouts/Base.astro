@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/dm-sans/opsz.css';
+import '@fontsource/nanum-pen-script/latin-400.css';
+import '@/styles/global.css';
+import ThemeToggle from '@/components/ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <script is:inline>
+      // Runs before the first paint so dark mode never flashes white.
+      (() => {
+        const root = document.documentElement,
+          night = matchMedia('(prefers-color-scheme:dark)');
+
+        const saved = () => {
+          try {
+            return localStorage.getItem('mode');
+          } catch {
+            return null;
+          }
+        };
+
+        const apply = () => {
+          root.dataset.look = saved() || (night.matches ? 'dark' : 'light');
+        };
+
+        apply();
+        night.addEventListener('change', apply);
+      })();
+    </script>
+  </head>
+  <body class="overflow-x-clip bg-bg font-sans text-[17px]/[1.55] text-ink">
+    <ThemeToggle />
+    <main class="overflow-x-clip">
+      <div class="mx-auto w-full max-w-[652px] px-[clamp(18px,5vw,32px)] pt-[clamp(60px,9vh,96px)] pb-18">
+        <slot />
+      </div>
+    </main>
+    <slot name="after" />
+  </body>
+</html>

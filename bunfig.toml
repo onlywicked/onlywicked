@@ -1,0 +1,4 @@
+[fmt]
+sortTailwindcss = true
+sortPackageJson = true
+jsdoc = true

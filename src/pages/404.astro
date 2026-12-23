@@ -1,0 +1,16 @@
+---
+import Base from '@/layouts/Base.astro';
+import Correction from '@/components/Correction.astro';
+import Say from '@/components/Say.astro';
+---
+
+<Base title="Not found, Arman" description="This page doesn’t exist.">
+  <Say as="h1">
+    I <Correction wrong="built" right="broke" /> this page.
+  </Say>
+
+  <Say next>
+    Or it never existed.
+    <a href="/" class="text-link hover:underline">Back home</a>.
+  </Say>
+</Base>

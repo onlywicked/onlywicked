@@ -1,0 +1,44 @@
+<button
+  id="mode"
+  aria-label="Switch color mode"
+  class="absolute top-3.5 right-[max(10px,calc(50vw-306px))] z-10 grid size-11 place-items-center rounded-xl text-mut transition-all duration-200 ease-spring hover:-rotate-5 hover:bg-chip hover:text-ink"
+>
+  <svg
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    class="size-[21px] fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]"
+  >
+    <g class="origin-[12px_12px] scale-40 -rotate-90 opacity-0 transition-all duration-300 ease-spring dark:scale-100 dark:rotate-0 dark:opacity-100">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" />
+    </g>
+    <g class="origin-[12px_12px] transition-all duration-300 ease-spring dark:scale-40 dark:-rotate-90 dark:opacity-0">
+      <path d="M20 14.5A8.3 8.3 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z" />
+    </g>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('#mode')!;
+  const device = () =>
+    matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  const other = () => (root.dataset.look === 'dark' ? 'light' : 'dark');
+  const label = () => button.setAttribute('aria-label', `Switch to ${other()} mode`);
+
+  label();
+  new MutationObserver(label).observe(root, {
+    attributes: true,
+    attributeFilter: ['data-look'],
+  });
+
+  button.addEventListener('click', () => {
+    const next = other();
+    root.dataset.look = next;
+    // Back to what the device uses? Forget the choice, so the page follows the device again.
+    try {
+      if (next === device()) localStorage.removeItem('mode');
+      else localStorage.setItem('mode', next);
+    } catch {}
+  });
+</script>

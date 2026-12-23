@@ -1,0 +1,12 @@
+---
+interface Props {
+  as?: 'p' | 'h1';
+  next?: boolean;
+}
+
+const { as: Tag = 'p', next = false } = Astro.props;
+---
+
+<Tag class:list={['relative text-say', Tag === 'p' && (next ? 'mt-3' : 'mt-say')]}>
+  <slot />
+</Tag>

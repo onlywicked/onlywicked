@@ -1,0 +1,36 @@
+---
+interface Props {
+  when?: string;
+  title: string;
+}
+
+const { when, title } = Astro.props;
+---
+
+<div
+  class:list={[
+    'grid gap-x-5 gap-y-0.5 border-b border-line py-[15px] text-base/normal tracking-[-.01em]',
+    when
+      ? 'min-[481px]:grid-cols-[112px_minmax(0,1fr)]'
+      : 'min-[481px]:grid-cols-[176px_minmax(0,1fr)]',
+  ]}
+>
+  {when ? (
+    <>
+      <span class="text-mut">{when}</span>
+      <div>
+        <h3 class="font-medium">{title}</h3>
+        <p class="text-mut">
+          <slot />
+        </p>
+      </div>
+    </>
+  ) : (
+    <>
+      <h3 class="font-medium">{title}</h3>
+      <p class="text-mut">
+        <slot />
+      </p>
+    </>
+  )}
+</div>

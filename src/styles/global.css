@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-look='dark'], [data-look='dark'] *));
+@custom-variant lift (&:is(:hover, :focus-visible));
+
+@theme {
+  --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+  --font-pen: 'Nanum Pen Script', 'Segoe Print', cursive;
+
+  --text-say: clamp(19px, 5.1vw, 24px);
+  --text-say--line-height: 1.52;
+  --text-say--letter-spacing: -0.035em;
+  --spacing-say: clamp(34px, 5vh, 44px);
+
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --ease-settle: cubic-bezier(0.3, 0.9, 0.3, 1);
+
+  --animate-pop: pop 0.5s var(--ease-spring) 0.9s backwards;
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.3;
+    }
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-dots: var(--dots);
+  --color-chip: var(--chip);
+  --color-link: var(--link);
+  --color-pen: var(--pen);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --ink: #17181c;
+    --mut: #63656d;
+    --line: #dcdde1;
+    --dots: #9a9ca4;
+    --chip: #f0f0f3;
+    --edge: #0000001a;
+    --link: #1f56d8;
+    --pen: #d0301a;
+  }
+  :root[data-look="dark"] {
+    color-scheme: dark;
+    --bg: #131314;
+    --ink: #ececee;
+    --mut: #a3a5ad;
+    --line: #323338;
+    --dots: #5a5c64;
+    --chip: #2a2a2e;
+    --edge: #ffffff26;
+    --link: #8fb0ff;
+    --pen: #ff8a75;
+  }
+
+  button {
+    cursor: pointer;
+  }
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+  :focus-visible {
+    outline: 3px solid #2f6bff;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* plain shadows: Tailwind's own shadow classes carry five layers we don't use */
+@utility shadow-logo {
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 2px 5px #0002;
+}
+@utility shadow-picked {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 5px var(--link);
+}
+
+@layer components {
+  main[data-broken] {
+    &,
+    & * {
+      color: transparent !important;
+      text-decoration-color: transparent !important;
+      transition: none !important;
+    }
+    [data-stack],
+    [data-photo],
+    [data-note] {
+      visibility: hidden;
+    }
+  }
+}

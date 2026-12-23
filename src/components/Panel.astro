@@ -1,0 +1,34 @@
+---
+// stories.ts looks for triggers in the previous sibling.
+import { stories, type Story, type StoryId } from '@/data/site';
+
+interface Props {
+  ids: StoryId[];
+}
+
+const items = Astro.props.ids.map((id) => ({ id, ...(stories[id] as Story) }));
+---
+
+<div
+  data-panel
+  class="group/panel invisible h-0 overflow-hidden transition-all duration-[380ms] ease-settle data-open:visible"
+>
+  <div class="max-w-[62ch] -translate-y-2 pt-3 pb-1 text-[17px]/normal tracking-[-.015em] text-mut opacity-0 transition-all duration-300 ease-settle group-data-open/panel:translate-y-0 group-data-open/panel:opacity-100 group-data-swapping/panel:opacity-0 group-data-swapping/panel:duration-100">
+    {items.map(({ id, title, text, link }) => (
+      <div data-story-text={id} hidden>
+        <h2 class="text-ink">{title}</h2>
+        <p>
+          {text}
+          {link && (
+            <>
+              {' '}
+              <a href={link.href} class="whitespace-nowrap text-link hover:underline">
+                {link.label} ↗
+              </a>
+            </>
+          )}
+        </p>
+      </div>
+    ))}
+  </div>
+</div>

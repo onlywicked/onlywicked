@@ -3,17 +3,19 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "bunx --bun astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "format": "bun fmt",
+    "lint": "bun lint",
+    "lint:fix": "bun lint --fix"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource/nanum-pen-script": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
-    "matter-js": "^0.20.0",
     "tailwindcss": "^4.3.5"
   },
   "engines": {

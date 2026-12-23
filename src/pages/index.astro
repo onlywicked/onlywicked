@@ -1,16 +1,142 @@
 ---
+import { Image } from 'astro:assets';
+
+import Base from '@/layouts/Base.astro';
+import Correction from '@/components/Correction.astro';
+import Entry from '@/components/Entry.astro';
+import Heading from '@/components/Heading.astro';
+import Logos from '@/components/Logos.astro';
+import Note from '@/components/Note.astro';
+import Panel from '@/components/Panel.astro';
+import Say from '@/components/Say.astro';
+import { freeTime, jobs, links } from '@/data/site';
+import me from '@/assets/me.jpg';
+import alpaca from '@/assets/alpaca.jpg';
+import midas from '@/assets/midas.jpg';
+import flahmingo from '@/assets/flahmingo.jpg';
+import p2p from '@/assets/p2p.svg';
+import sqlite from '@/assets/sqlite.svg';
+
+const link = 'text-link hover:underline';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  title="Arman, Senior Software Engineer"
+  description="Senior software engineer at Alpaca, building high-throughput trading systems, real-time ledgers and event-driven backends at scale."
+>
+  <Say as="h1">
+    Hey, I’m Arman.
+    <button
+      data-photo
+      data-story="me"
+      aria-expanded="false"
+      class="ml-1 inline-block size-13 rounded-[14px] align-middle shadow-logo transition-all duration-200 ease-spring lift:-translate-y-[5px] aria-expanded:translate-y-0 aria-expanded:shadow-picked"
+    >
+      <Image
+        src={me}
+        width={156}
+        height={156}
+        alt="Arman looking to the left, in glasses"
+        loading="eager"
+        class="block size-full rounded-[inherit]"
+      />
+    </button>
+    <Note>not posing, I swear</Note>
+  </Say>
+  <Panel ids={['me']} />
+
+  <Say>
+    I’m a senior software engineer at Alpaca
+    <Logos items={[{ story: 'alpaca', label: 'Alpaca', image: alpaca }]} />
+  </Say>
+  <Panel ids={['alpaca']} />
+
+  <Say next>
+    I get paid to <Correction wrong="break" right="fix" /> things.
+  </Say>
+
+  <Say next>
+    Before that, I worked at
+    <Logos
+      items={[
+        { story: 'midas', label: 'Midas Labs', image: midas },
+        { story: 'flahmingo', label: 'Flahmingo', image: flahmingo },
+      ]}
+    />
+    <Note>yes, two animals so far</Note>
+  </Say>
+  <Panel ids={['midas', 'flahmingo']} />
+
+  <Say>
+    I’ve been coding since 7th grade. Some of it ends up on
+    <a href={links.github} class={link}>GitHub</a>.
+  </Say>
+
+  <Say next>
+    A couple of things I’m building
+    <Logos
+      items={[
+        { story: 'p2p', label: 'p2p', image: p2p },
+        { story: 'sqlite', label: 'SQLite', image: sqlite },
+      ]}
+    />
+    <Note>so much for the “lite”</Note>
+  </Say>
+  <Panel ids={['p2p', 'sqlite']} />
+
+  <Say>
+    Curious about
+    <button data-story="tools" aria-expanded="false" class={link}>
+      my tech stack?
+    </button>
+  </Say>
+  <Panel ids={['tools']} />
+
+  <Say next>
+    Say hi on <a href={links.linkedin} class={link}>LinkedIn</a> or
+    <a href={`mailto:${links.email}`} class={link}>send me an email</a>.
+  </Say>
+
+  <hr class="mt-[clamp(44px,7vh,64px)] mb-9 border-dotted border-dots" />
+
+  <section>
+    <Heading>The longer version</Heading>
+    {jobs.map((job) => (
+      <Entry when={job.when} title={job.title}>
+        {job.text}
+      </Entry>
+    ))}
+
+    <Heading>Free time</Heading>
+    {freeTime.map((item) => (
+      <Entry title={item.title}>{item.text}</Entry>
+    ))}
+
+    <Heading>7th grade</Heading>
+    <Entry title="Chief Breaking Officer">
+      Unpaid.
+      <button id="boom" class={`tracking-normal ${link}`}>
+        Please don’t click this.
+      </button>
+    </Entry>
+  </section>
+
+  <button
+    slot="after"
+    id="fixit"
+    hidden
+    class="fixed top-[38%] left-1/2 z-40 -translate-1/2 -rotate-6 animate-pop px-6.5 py-2.5 font-pen text-[84px]/none text-pen transition-all duration-200 ease-spring hover:scale-110 hover:-rotate-2"
+  >
+    fix
+  </button>
+</Base>
+
+<script>
+  import { startNotes } from '@/scripts/notes';
+  import { startStories } from '@/scripts/stories';
+  import { startBreaking } from '@/scripts/breaking';
+
+  startNotes();
+  startStories();
+  startBreaking();
+</script>

@@ -1,0 +1,26 @@
+---
+// notes.ts positions the note relative to its previous sibling.
+---
+
+<span
+  data-note
+  class="group/note pointer-events-none absolute flex origin-top-left -rotate-3 items-start gap-[5px] font-pen text-[clamp(21px,5.4vw,25px)]/[.95] tracking-normal whitespace-nowrap text-pen data-flipped:origin-top-right data-flipped:rotate-3 data-flipped:flex-row-reverse"
+>
+  <svg
+    viewBox="0 0 40 26"
+    aria-hidden="true"
+    class="h-6 w-9 flex-none group-data-flipped/note:-scale-x-100"
+  >
+    <path
+      d="M38 20C28 24 14 20 5 9M4 19 4.5 8l10 2.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+  <span class="pt-[7px]">
+    <slot />
+  </span>
+</span>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  wrong: string;
+  right: string;
+}
+
+const { wrong, right } = Astro.props;
+---
+
+<s class="decoration-pen decoration-[2.5px]">{wrong}</s>{' '}
+<span class="mx-[.08em] inline-block -translate-y-[.08em] -rotate-5 font-pen text-[1.3em]/[.8] tracking-normal text-pen">
+  {right}
+</span>

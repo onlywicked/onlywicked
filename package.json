@@ -1,10 +1,7 @@
 {
   "name": "arman.work",
-  "type": "module",
   "version": "0.0.1",
-  "engines": {
-    "node": ">=22.23.4"
-  },
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -12,6 +9,14 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/nanum-pen-script": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "matter-js": "^0.20.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

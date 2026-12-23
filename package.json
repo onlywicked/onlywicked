@@ -9,9 +9,12 @@
     "astro": "astro",
     "format": "bun fmt",
     "lint": "bun lint",
-    "lint:fix": "bun lint --fix"
+    "lint:fix": "bun lint --fix",
+    "generate-types": "cf workers types",
+    "deploy": "cf deploy"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource/nanum-pen-script": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
@@ -22,6 +25,7 @@
     "node": ">=22.23.4"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
     "cf": "^1.4.0"
   }
 }

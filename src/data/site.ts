@@ -17,7 +17,7 @@ export const stories = {
   },
   alpaca: {
     title: "Alpaca, April 2025 – now",
-    text: "I’m a Senior Software Engineer on the backend systems that keep fintech alive and mostly behaving.",
+    text: "I work on the backend systems that keep fintech alive and mostly behaving.",
     link: { href: "https://alpaca.markets/", label: "Alpaca" },
   },
   midas: {
@@ -32,11 +32,11 @@ export const stories = {
   },
   sqlite: {
     title: "Distributed SQLite, in my free time",
-    text: "An ambitious project to build a sharded and distributed version on s3",
+    text: "An ambitious project to build a sharded and distributed version on S3.",
   },
   p2p: {
     title: "Peer-to-peer, in my free time",
-    text: "I’m learning how p2p technologies work, and tinkering on some of my own.",
+    text: "I’m learning how P2P technologies work and tinkering with some of my own.",
   },
   tools: {
     title: "What I usually reach for",
@@ -55,7 +55,7 @@ export const jobs = [
   {
     when: "2023 – 2025",
     title: "Senior Software Engineer / SRE, Midas Labs",
-    text: "Led the AWS architecture for a financial product, moved the React Native app to Expo, and built tools for the other engineers. Deployment time dropped by 90%, feedback cycles by 70%.",
+    text: "Designed the AWS infrastructure for a financial product, migrated the React Native app to Expo, and built internal developer tools. Deployment time dropped by 90%, feedback cycles by 70%.",
   },
   {
     when: "2021 – 2023",
@@ -72,10 +72,10 @@ export const jobs = [
 export const freeTime = [
   {
     title: "Distributed SQLite",
-    text: "Trying to build a distributed SQLite backed by S3.",
+    text: "Exploring how multiple machines can share a SQLite database backed by S3.",
   },
   {
     title: "Peer-to-peer",
-    text: "Understanding and building applications without servers for fun.",
+    text: "Learning how to build apps that communicate without a central server.",
   },
 ];

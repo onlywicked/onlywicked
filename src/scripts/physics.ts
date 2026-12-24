@@ -48,7 +48,15 @@ function circlesFor(w: number, h: number) {
   const long = Math.max(w, h);
   if (long < short * 1.5) {
     const q = short / 4;
-    return { radius: q, offsets: [[-q, -q], [q, -q], [-q, q], [q, q]] as [number, number][] };
+    return {
+      radius: q,
+      offsets: [
+        [-q, -q],
+        [q, -q],
+        [-q, q],
+        [q, q],
+      ] as [number, number][],
+    };
   }
   const radius = short / 2;
   const span = long - short;
@@ -85,7 +93,14 @@ export function createWorld(width: number, height: number) {
       asleep: false,
       woken: false,
     };
-    body.circles = offsets.map(([ox, oy]) => ({ body, ox, oy, dx: ox, dy: oy, next: null }));
+    body.circles = offsets.map(([ox, oy]) => ({
+      body,
+      ox,
+      oy,
+      dx: ox,
+      dy: oy,
+      next: null,
+    }));
     bodies.push(body);
     return body;
   };
@@ -105,19 +120,37 @@ export function createWorld(width: number, height: number) {
 
   const slid = (b: Solid, dx: number, dy: number, tx: number, ty: number) => {
     const turned = b.angle - b.startAngle;
-    return (b.x - b.startX - turned * dy) * tx + (b.y - b.startY + turned * dx) * ty;
+    return (
+      (b.x - b.startX - turned * dy) * tx + (b.y - b.startY + turned * dx) * ty
+    );
   };
 
-  const contact = (a: Solid, ax: number, ay: number, b: Solid | null, bx: number, by: number, nx: number, ny: number, depth: number) => {
-    const push = Math.min(depth, MAX_PUSH) / (give(a, ax, ay, nx, ny) + (b ? give(b, bx, by, nx, ny) : 0));
+  const contact = (
+    a: Solid,
+    ax: number,
+    ay: number,
+    b: Solid | null,
+    bx: number,
+    by: number,
+    nx: number,
+    ny: number,
+    depth: number,
+  ) => {
+    const push =
+      Math.min(depth, MAX_PUSH) /
+      (give(a, ax, ay, nx, ny) + (b ? give(b, bx, by, nx, ny) : 0));
     shift(a, ax, ay, nx * push, ny * push);
     if (b) shift(b, bx, by, -nx * push, -ny * push);
 
     const tx = -ny;
     const ty = nx;
-    const slip = slid(a, ax, ay, tx, ty) - (b && !b.asleep ? slid(b, bx, by, tx, ty) : 0);
+    const slip =
+      slid(a, ax, ay, tx, ty) - (b && !b.asleep ? slid(b, bx, by, tx, ty) : 0);
     const grip = give(a, ax, ay, tx, ty) + (b ? give(b, bx, by, tx, ty) : 0);
-    const drag = Math.max(-FRICTION * push, Math.min(FRICTION * push, -slip / grip));
+    const drag = Math.max(
+      -FRICTION * push,
+      Math.min(FRICTION * push, -slip / grip),
+    );
     shift(a, ax, ay, tx * drag, ty * drag);
     if (b) shift(b, bx, by, -tx * drag, -ty * drag);
 
@@ -136,7 +169,17 @@ export function createWorld(width: number, height: number) {
     const length = Math.sqrt(gap);
     const nx = x / length;
     const ny = y / length;
-    contact(a, c.dx - nx * a.radius, c.dy - ny * a.radius, b, d.dx + nx * b.radius, d.dy + ny * b.radius, nx, ny, reach - length);
+    contact(
+      a,
+      c.dx - nx * a.radius,
+      c.dy - ny * a.radius,
+      b,
+      d.dx + nx * b.radius,
+      d.dy + ny * b.radius,
+      nx,
+      ny,
+      reach - length,
+    );
   };
 
   const cellOf = (c: Circle) => {
@@ -179,7 +222,8 @@ export function createWorld(width: number, height: number) {
         const at = cellOf(c);
         for (let row = at - columns; row <= at + columns; row += columns)
           for (let i = row - 1; i <= row + 1; i++)
-            for (let d = cells[i]; d; d = d.next) if (d.body !== b) collide(c, d);
+            for (let d = cells[i]; d; d = d.next)
+              if (d.body !== b) collide(c, d);
         c.next = cells[at] ?? null;
         cells[at] = c;
       }
@@ -206,7 +250,10 @@ export function createWorld(width: number, height: number) {
     }
   };
 
-  /** Moves everything one 60th of a second on. Returns false once it has all settled. */
+  /**
+   * Moves everything one 60th of a second on. Returns false once it has all
+   * settled.
+   */
   const step = () => {
     if (!frames) {
       cell = Math.max(...bodies.map((b) => b.radius)) * 2;
@@ -225,7 +272,10 @@ export function createWorld(width: number, height: number) {
         b.vx = b.vy = b.spin = 0;
       }
       if (b.asleep) continue;
-      const slow = b.supported && Math.hypot(b.vx, b.vy) < REST_SPEED * patience && Math.abs(b.spin) < REST_SPIN * patience;
+      const slow =
+        b.supported &&
+        Math.hypot(b.vx, b.vy) < REST_SPEED * patience &&
+        Math.abs(b.spin) < REST_SPIN * patience;
       b.still = slow ? b.still + 1 : 0;
       if (slow) {
         b.vx *= 0.8;

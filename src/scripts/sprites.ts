@@ -10,7 +10,8 @@ export interface Sprite {
 
 const px = (v: string) => parseFloat(v) || 0;
 const tilt = (el: Element) => (px(getComputedStyle(el).rotate) * Math.PI) / 180;
-const onScreen = (r: DOMRect) => r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+const onScreen = (r: DOMRect) =>
+  r.width > 0 && r.bottom > 0 && r.top < innerHeight;
 
 function textPainter(text: string, el: Element, lineAt?: Element | null) {
   const s = getComputedStyle(el);
@@ -27,7 +28,12 @@ function textPainter(text: string, el: Element, lineAt?: Element | null) {
     if (line) {
       const thick = px(line.textDecorationThickness) || 1;
       ctx.fillStyle = line.textDecorationColor;
-      ctx.fillRect(-m.width / 2, base - px(s.fontSize) * 0.3 - thick / 2, m.width, thick);
+      ctx.fillRect(
+        -m.width / 2,
+        base - px(s.fontSize) * 0.3 - thick / 2,
+        m.width,
+        thick,
+      );
     }
   };
 }
@@ -39,7 +45,11 @@ function words(root: HTMLElement): Sprite[] {
   while (walker.nextNode()) {
     const node = walker.currentNode as Text;
     const el = node.parentElement!;
-    if (!node.data.trim() || el.closest("svg,script,[data-note],[data-stack],[hidden]")) continue;
+    if (
+      !node.data.trim() ||
+      el.closest("svg,script,[data-note],[data-stack],[hidden]")
+    )
+      continue;
     if (getComputedStyle(el).visibility === "hidden") continue;
     const angle = tilt(el);
     for (const match of node.data.matchAll(/\S+/g)) {
@@ -63,7 +73,9 @@ function words(root: HTMLElement): Sprite[] {
 }
 
 function logos(root: HTMLElement): Sprite[] {
-  return [...root.querySelectorAll<HTMLElement>("[data-stack]>*,[data-photo]")].flatMap((el) => {
+  return [
+    ...root.querySelectorAll<HTMLElement>("[data-stack]>*,[data-photo]"),
+  ].flatMap((el) => {
     const r = el.getBoundingClientRect();
     const img = el.querySelector("img")!;
     if (!onScreen(r)) return [];
@@ -103,43 +115,52 @@ function logos(root: HTMLElement): Sprite[] {
 }
 
 function notes(root: HTMLElement): Sprite[] {
-  return [...root.querySelectorAll<HTMLElement>("[data-note]")].flatMap((el) => {
-    const r = el.getBoundingClientRect();
-    if (!onScreen(r)) return [];
-    const text = el.querySelector("span")!;
-    const arrow = new Path2D(el.querySelector("path")!.getAttribute("d")!);
-    const flipped = "flipped" in el.dataset;
-    const color = getComputedStyle(el).color;
-    const pad = px(getComputedStyle(text).paddingTop);
-    const w = el.offsetWidth;
-    const h = el.offsetHeight;
-    const paint = textPainter(text.textContent!.trim(), text);
-    return {
-      x: r.left + r.width / 2,
-      y: r.top + r.height / 2,
-      w,
-      h,
-      angle: tilt(el),
-      isWord: false,
-      draw: (ctx) => {
-        ctx.save();
-        ctx.translate(flipped ? w / 2 : -w / 2, -h / 2);
-        ctx.scale(flipped ? -0.9 : 0.9, 0.9); // 36px wide, drawn on a 40 unit grid
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2.2;
-        ctx.lineCap = ctx.lineJoin = "round";
-        ctx.stroke(arrow);
-        ctx.restore();
-        ctx.save();
-        ctx.translate(text.offsetLeft + text.offsetWidth / 2 - w / 2, text.offsetTop + (text.offsetHeight + pad) / 2 - h / 2);
-        paint(ctx);
-        ctx.restore();
-      },
-    };
-  });
+  return [...root.querySelectorAll<HTMLElement>("[data-note]")].flatMap(
+    (el) => {
+      const r = el.getBoundingClientRect();
+      if (!onScreen(r)) return [];
+      const text = el.querySelector("span")!;
+      const arrow = new Path2D(el.querySelector("path")!.getAttribute("d")!);
+      const flipped = "flipped" in el.dataset;
+      const color = getComputedStyle(el).color;
+      const pad = px(getComputedStyle(text).paddingTop);
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      const paint = textPainter(text.textContent!.trim(), text);
+      return {
+        x: r.left + r.width / 2,
+        y: r.top + r.height / 2,
+        w,
+        h,
+        angle: tilt(el),
+        isWord: false,
+        draw: (ctx) => {
+          ctx.save();
+          ctx.translate(flipped ? w / 2 : -w / 2, -h / 2);
+          ctx.scale(flipped ? -0.9 : 0.9, 0.9); // 36px wide, drawn on a 40 unit grid
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = ctx.lineJoin = "round";
+          ctx.stroke(arrow);
+          ctx.restore();
+          ctx.save();
+          ctx.translate(
+            text.offsetLeft + text.offsetWidth / 2 - w / 2,
+            text.offsetTop + (text.offsetHeight + pad) / 2 - h / 2,
+          );
+          paint(ctx);
+          ctx.restore();
+        },
+      };
+    },
+  );
 }
 
-export const takeSprites = (root: HTMLElement) => [...words(root), ...logos(root), ...notes(root)];
+export const takeSprites = (root: HTMLElement) => [
+  ...words(root),
+  ...logos(root),
+  ...notes(root),
+];
 
 export function makeSheet(sprites: Sprite[], scale: number) {
   const pad = 6;
@@ -167,15 +188,38 @@ export function makeSheet(sprites: Sprite[], scale: number) {
   const ctx = sheet.getContext("2d")!;
   sprites.forEach((sprite, i) => {
     const c = cells[i];
-    ctx.setTransform(scale, 0, 0, scale, (c.x + c.w / 2) * scale, (c.y + c.h / 2) * scale);
+    ctx.setTransform(
+      scale,
+      0,
+      0,
+      scale,
+      (c.x + c.w / 2) * scale,
+      (c.y + c.h / 2) * scale,
+    );
     sprite.draw(ctx);
   });
 
-  return (to: CanvasRenderingContext2D, i: number, px: number, py: number, angle: number) => {
+  return (
+    to: CanvasRenderingContext2D,
+    i: number,
+    px: number,
+    py: number,
+    angle: number,
+  ) => {
     const c = cells[i];
     const cos = Math.cos(angle) * scale;
     const sin = Math.sin(angle) * scale;
     to.setTransform(cos, sin, -sin, cos, px * scale, py * scale);
-    to.drawImage(sheet, c.x * scale, c.y * scale, c.w * scale, c.h * scale, -c.w / 2, -c.h / 2, c.w, c.h);
+    to.drawImage(
+      sheet,
+      c.x * scale,
+      c.y * scale,
+      c.w * scale,
+      c.h * scale,
+      -c.w / 2,
+      -c.h / 2,
+      c.w,
+      c.h,
+    );
   };
 }

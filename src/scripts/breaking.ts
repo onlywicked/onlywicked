@@ -35,14 +35,18 @@ export function startBreaking() {
     const pieces: Piece[] = takeSprites(main).map((s) => {
       const d = Math.hypot(s.x - cx, s.y - cy) + 70;
       const push = 90000 / d + 120;
-      const body = world.add(s.w, Math.max(10, s.h * (s.isWord ? 0.62 : 0.95)), {
-        x: s.x,
-        y: s.y,
-        angle: s.angle,
-        vx: ((s.x - cx) / d) * push + (Math.random() - 0.5) * 300,
-        vy: ((s.y - cy) / d) * push - Math.random() * 300,
-        spin: (Math.random() - 0.5) * 12,
-      });
+      const body = world.add(
+        s.w,
+        Math.max(10, s.h * (s.isWord ? 0.62 : 0.95)),
+        {
+          x: s.x,
+          y: s.y,
+          angle: s.angle,
+          vx: ((s.x - cx) / d) * push + (Math.random() - 0.5) * 300,
+          vy: ((s.y - cy) / d) * push - Math.random() * 300,
+          spin: (Math.random() - 0.5) * 12,
+        },
+      );
       return { ...s, body, lastX: s.x, lastY: s.y, lastAngle: s.angle };
     });
 
@@ -117,8 +121,12 @@ export function startBreaking() {
       const routes = new Map(
         pieces.map((p) => {
           const { x, y, angle } = p.body;
-          const turns = Math.round((angle - p.angle) / (Math.PI * 2)) * Math.PI * 2;
-          return [p, { x, y, angle: angle - turns, ms: 500 + Math.random() * 400 }];
+          const turns =
+            Math.round((angle - p.angle) / (Math.PI * 2)) * Math.PI * 2;
+          return [
+            p,
+            { x, y, angle: angle - turns, ms: 500 + Math.random() * 400 },
+          ];
         }),
       );
       const start = performance.now();
@@ -127,7 +135,11 @@ export function startBreaking() {
           const r = routes.get(p)!;
           const t = Math.min(1, Math.max(0, (now - start) / r.ms)) - 1;
           const e = 1 + t * t * (2.1 * t + 1.1);
-          return [r.x + (p.x - r.x) * e, r.y + (p.y - r.y) * e, r.angle + (p.angle - r.angle) * e];
+          return [
+            r.x + (p.x - r.x) * e,
+            r.y + (p.y - r.y) * e,
+            r.angle + (p.angle - r.angle) * e,
+          ];
         });
         if (now - start < 900) requestAnimationFrame(step);
         else done();

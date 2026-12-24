@@ -5,5 +5,8 @@ export default defineConfig({
     name: "onlywicked",
     compatibilityDate: "2026-12-23",
     assets: { notFoundHandling: "404-page" },
+    cache: {
+      enabled: true,
+    },
   },
 });

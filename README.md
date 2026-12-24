@@ -1,4 +1,4 @@
-Hey, I'm Arman. I'm a software engineer at [Alpaca](https://alpaca.markets).
+Hey, I'm Arman. I'm a senior software engineer at [Alpaca](https://alpaca.markets).
 
 I get paid to ~~break~~ fix things.
 

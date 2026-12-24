@@ -12,12 +12,16 @@ const picture =
   'block size-full rounded-[13px] shadow-logo transition-all duration-200 group-aria-expanded/logo:shadow-picked';
 ---
 
-<span data-stack class="group/stack ml-2.5 inline-flex align-middle">
+<span
+  data-stack
+  style={`--count: ${items.length}`}
+  class="group/stack ml-2.5 inline-flex w-[calc(var(--count)*(var(--size)+var(--fan))-var(--fan))] align-middle [--fan:10px] [--size:46px] max-[400px]:[--fan:7px] max-[400px]:[--size:42px]"
+>
   {items.map(({ story, label, image }) => (
     <button
       data-story={story}
       aria-expanded="false"
-      class="group/logo relative -mr-3 size-[46px] rounded-[13px] transition-all duration-200 ease-spring group-has-lift/stack:mr-[5px] group-data-open/stack:mr-2.5 odd:-rotate-5 even:rotate-4 lift:z-1 lift:-translate-y-[5px] lift:rotate-0 aria-expanded:z-1 aria-expanded:translate-y-0 aria-expanded:rotate-0 max-[400px]:size-[42px] max-[400px]:group-data-open/stack:mr-[7px]"
+      class="group/logo relative size-(--size) shrink-0 rounded-[13px] transition-all duration-200 ease-spring not-last:-mr-3 group-has-lift/stack:not-last:mr-[5px] group-data-open/stack:not-last:mr-(--fan) odd:-rotate-5 even:rotate-4 lift:z-1 lift:-translate-y-[5px] lift:rotate-0 aria-expanded:z-1 aria-expanded:translate-y-0 aria-expanded:rotate-0"
     >
       {image.format === 'svg' ? (
         <img src={image.src} width="46" height="46" alt="" class={picture} />

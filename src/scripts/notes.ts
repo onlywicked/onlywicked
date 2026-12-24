@@ -3,13 +3,11 @@ export function placeNotes() {
   document.querySelectorAll<HTMLElement>("[data-note]").forEach((note) => {
     const line = note.parentElement!;
     const target = note.previousElementSibling as HTMLElement;
-    const isStack = "stack" in target.dataset;
     line.style.paddingBottom = "";
     if (!line.offsetWidth) return;
 
-    const picture = isStack ? target.lastElementChild! : target;
     const l = line.getBoundingClientRect();
-    const p = picture.getBoundingClientRect();
+    const t = target.getBoundingClientRect();
     const w = note.offsetWidth;
     const put = (x: number, y: number, flipped = false) => {
       note.toggleAttribute("data-flipped", flipped);
@@ -17,20 +15,17 @@ export function placeNotes() {
       note.style.top = `${y - l.top}px`;
     };
 
-    // Overlapping logos fan out on hover, so leave them room.
-    const gap =
-      12 +
-      (isStack && !("open" in target.dataset) && target.children.length > 1
-        ? 22
-        : 0);
-    if (p.right + gap + w < width - 14)
-      return put(p.right + gap, p.top + p.height / 2 - 8);
+    if (t.right + 12 + w < width - 14)
+      return put(t.right + 12, t.top + t.height / 2 - 8);
 
     line.style.paddingBottom = `${note.offsetHeight + 4}px`;
+    const picture =
+      "stack" in target.dataset ? target.lastElementChild! : target;
+    const p = picture.getBoundingClientRect();
     const middle = p.left + p.width / 2;
     if (middle + w < width - 8 || middle + 4 - w < 8)
-      put(Math.min(middle - 4, width - w - 6), p.bottom + 5);
-    else put(middle + 4 - w, p.bottom + 5, true);
+      put(Math.min(middle - 4, width - w - 6), t.bottom + 5);
+    else put(middle + 4 - w, t.bottom + 5, true);
   });
 }
 

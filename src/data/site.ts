@@ -32,11 +32,11 @@ export const stories = {
   },
   sqlite: {
     title: "Distributed SQLite, in my free time",
-    text: "SQLite is one file on one machine. I’m teaching it to live on many.",
+    text: "An ambitious project to build a sharded and distributed version on s3",
   },
   p2p: {
     title: "Peer-to-peer, in my free time",
-    text: "I’m learning how p2p technologies work, and working on some of my own.",
+    text: "I’m learning how p2p technologies work, and tinkering on some of my own.",
   },
   tools: {
     title: "What I usually reach for",
